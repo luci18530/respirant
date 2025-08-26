@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Respirant - Bot de Respiração</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title"><i class="material-icons">air</i> Respirant</h1>
+            <p class="subtitle">Bot de Respiração & Relaxamento</p>
+        </header>
+
+        <!-- Menu Principal -->
+        <div id="main-menu" class="screen active">
+            <div class="menu-options">
+                <button class="menu-btn primary" onclick="showTechniques()">
+                    <i class="material-icons">self_improvement</i> Iniciar Sessão
+                </button>
+                <button class="menu-btn" onclick="showTechniquesList()">
+                    <i class="material-icons">menu_book</i> Ver Técnicas
+                </button>
+                <button class="menu-btn" onclick="showCustomize()">
+                    <i class="material-icons">settings</i> Personalizar
+                </button>
+                <button class="menu-btn" onclick="showHelp()">
+                    <i class="material-icons">help</i> Ajuda
+                </button>
+            </div>
+        </div>
+
+        <!-- Seleção de Técnicas -->
+        <div id="techniques-screen" class="screen">
+            <h2>Escolha uma Técnica</h2>
+            <div id="techniques-list" class="techniques-grid">
+                <!-- Técnicas serão carregadas dinamicamente -->
+            </div>
+            <button class="back-btn" onclick="showMainMenu()"><i class="material-icons">arrow_back</i> Voltar</button>
+        </div>
+
+        <!-- Lista de Técnicas (Info) -->
+        <div id="techniques-info-screen" class="screen">
+            <h2><i class="material-icons">menu_book</i> Técnicas Disponíveis</h2>
+            <div id="techniques-info-list" class="techniques-info">
+                <!-- Info das técnicas será carregada aqui -->
+            </div>
+            <button class="back-btn" onclick="showMainMenu()"><i class="material-icons">arrow_back</i> Voltar</button>
+        </div>
+
+        <!-- Personalização -->
+        <div id="customize-screen" class="screen">
+            <h2><i class="material-icons">settings</i> Personalizar Técnica</h2>
+            <div id="customize-content">
+                <select id="base-technique" onchange="loadCustomizeForm()">
+                    <option value="">Selecione uma técnica base...</option>
+                </select>
+                <div id="customize-form" style="display: none;">
+                    <!-- Formulário de personalização será carregado aqui -->
+                </div>
+            </div>
+            <button class="back-btn" onclick="showMainMenu()"><i class="material-icons">arrow_back</i> Voltar</button>
+        </div>
+
+        <!-- Ajuda -->
+        <div id="help-screen" class="screen">
+            <h2><i class="material-icons">help</i> Ajuda</h2>
+            <div class="help-content">
+                <div class="help-section">
+                    <h3><i class="material-icons">menu_book</i> Como usar</h3>
+                    <ul>
+                        <li>Escolha uma técnica de respiração</li>
+                        <li>Siga as instruções visuais na tela</li>
+                        <li>Respire no ritmo indicado pelo círculo</li>
+                        <li>Complete todos os ciclos para máximo benefício</li>
+                    </ul>
+                </div>
+
+                <div class="help-section">
+                    <h3><i class="material-icons">track_changes</i> Dicas importantes</h3>
+                    <ul>
+                        <li>Encontre um local calmo e confortável</li>
+                        <li>Sente-se ou deite-se em posição relaxada</li>
+                        <li>Concentre-se apenas na respiração</li>
+                        <li>Não force - respire naturalmente</li>
+                    </ul>
+                </div>
+
+                <div class="help-section">
+                    <h3><i class="material-icons">schedule</i> Quando usar</h3>
+                    <ul>
+                        <li>Momentos de ansiedade ou estresse</li>
+                        <li>Antes de dormir para relaxar</li>
+                        <li>Pausas durante o trabalho</li>
+                        <li>Sempre que precisar de calma</li>
+                    </ul>
+                </div>
+
+                <div class="help-section warning">
+                    <h3><i class="material-icons">warning</i> Atenção</h3>
+                    <ul>
+                        <li>Se sentir tontura, pare e respire normalmente</li>
+                        <li>Pessoas com problemas respiratórios devem consultar médico</li>
+                        <li>Adapte os tempos conforme seu conforto</li>
+                    </ul>
+                </div>
+            </div>
+            <button class="back-btn" onclick="showMainMenu()"><i class="material-icons">arrow_back</i> Voltar</button>
+        </div>
+
+        <!-- Sessão de Respiração -->
+        <div id="session-screen" class="screen">
+            <div class="session-header">
+                <h2 id="session-technique-name">Técnica</h2>
+                <div class="session-info">
+                    <span id="session-cycle">Ciclo 1/4</span>
+                </div>
+            </div>
+
+            <div class="breathing-area">
+                <!-- Círculo de Respiração -->
+                <div class="breathing-circle-container">
+                    <div id="breathing-circle" class="breathing-circle">
+                        <div class="circle-content">
+                            <div id="action-text" class="action-text">INSPIRE</div>
+                            <div id="time-remaining" class="time-remaining">4</div>
+                            <div id="instruction-text" class="instruction-text">Inspire pelo nariz</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controles da Sessão -->
+                <div class="session-controls">
+                    <button id="pause-btn" class="control-btn" onclick="togglePause()">
+                        <i class="material-icons">pause</i> Pausar
+                    </button>
+                    <button id="stop-btn" class="control-btn danger" onclick="stopSession()">
+                        <i class="material-icons">stop</i> Parar
+                    </button>
+                </div>
+
+                <!-- Progresso -->
+                <div class="progress-info">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <div id="progress-text" class="progress-text">Preparando...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sessão Completa -->
+        <div id="completion-screen" class="screen">
+            <div class="completion-content">
+                <div class="completion-icon"><i class="material-icons celebration-icon">celebration</i></div>
+                <h2>Sessão Concluída!</h2>
+                <p id="completion-message">Parabéns! Você completou sua sessão de respiração.</p>
+                <div class="completion-stats">
+                    <div class="stat">
+                        <span class="stat-label">Técnica:</span>
+                        <span id="completion-technique" class="stat-value">-</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Ciclos:</span>
+                        <span id="completion-cycles" class="stat-value">-</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Tempo Total:</span>
+                        <span id="completion-time" class="stat-value">-</span>
+                    </div>
+                </div>
+                <div class="completion-actions">
+                    <button class="menu-btn primary" onclick="showTechniques()">
+                        <i class="material-icons">refresh</i> Nova Sessão
+                    </button>
+                    <button class="menu-btn" onclick="showMainMenu()">
+                        <i class="material-icons">home</i> Menu Principal
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
